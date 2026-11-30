@@ -2,5 +2,109 @@ Goedemorgen Sjoerd ☀️ Ik heb iets nieuws gebouwd voor jou. Vind je het fijn 
 We gaan samen om 09.00 uur in de nieuwe rolstoel naar het bos
 🏠 Papa is thuis en mama in de ochtend ook
 💼 Mama werkt vanaf 13:00 uur met de baby's
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="robots" content="noindex,nofollow">
+
+<title>Sjoerd Vandaag</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f4f4;
+    margin: 0;
+    padding: 30px;
+}
+
+.card {
+    background: white;
+    max-width: 900px;
+    margin: auto;
+    padding: 30px;
+    border-radius: 20px;
+    box-shadow: 0 0 15px rgba(0,0,0,.1);
+}
+
+h1 {
+    text-align: center;
+    font-size: 56px;
+}
+
+.datum {
+    text-align: center;
+    font-size: 28px;
+    color: #666;
+    margin-bottom: 30px;
+}
+
+    .tijd {
+    text-align: center;
+    font-size: 80px;
+    font-weight: bold;
+    color: #2c3e50;
+    margin-bottom: 30px;
+}
+    
+.item {
+    font-size: 34px;
+    margin: 20px 0;
+    padding: 15px;
+    background: #e8f4ff;
+    border-radius: 12px;
+}
+
+.footer {
+    text-align: center;
+    font-size: 42px;
+    margin-top: 40px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<h1>Goedemorgen Sjoerd ☀️</h1>
+
+<div class="datum" id="datum"></div>
+
+<div class="item">
+🏠 Papa is thuis
+</div>
+
+<div class="item">
+🌳 We gaan samen om 08.30 uur met de nieuwe rolstoel naar het bos
+</div>
+
+<div class="item">
+💼 Mama werkt vanaf 13.00 uur met de baby's
+</div>
+
+<div class="item">
 📚 Vandaag heb je geen school
-🍝 Vanavond eten we ongeveer om 17.00 uur. Gebakken aardappels, witte bonen in tomatensaus en een lekker kippenvleesje
+</div>
+
+<div class="item">
+🍝 Vanavond eten we rond 17.00 uur gebakken aardappels, witte bonen in tomatensaus en een lekker kippenvleesje
+</div>
+
+<div class="footer">
+❤️ Alles is goed
+</div>
+
+</div>
+
+<script>
+document.getElementById('datum').innerText =
+new Date().toLocaleDateString(
+'nl-NL',
+{ weekday:'long', day:'numeric', month:'long' }
+);
+</script>
+
+</body>
+</html>.
