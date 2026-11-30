@@ -33,17 +33,17 @@ h1 {
     text-align: center;
     font-size: 28px;
     color: #666;
-    margin-bottom: 30px;
+    margin-bottom: 15px;
 }
 
-    .tijd {
+.tijd {
     text-align: center;
     font-size: 80px;
     font-weight: bold;
     color: #2c3e50;
     margin-bottom: 30px;
 }
-    
+
 .item {
     font-size: 34px;
     margin: 20px 0;
@@ -64,26 +64,28 @@ h1 {
 
 <div class="card">
 
-<h1>Goedemorgen Sjoerd ☀️ </h1>
+<h1>Goedemorgen Sjoerd ☀️</h1>
 
 <div class="datum" id="datum"></div>
-    <div class="item">
+
+<div class="tijd" id="tijd"></div>
+
+<div class="item">
 🎁 Pakjesavond begint over:
 <br><br>
-<span id="countdown"></span>
+<strong id="countdown"></strong>
 </div>
 
 <div class="item">
-    Ik heb dit voor jou gemaakt. Vind je het fijn om hier alles over vandaag te lezen?
-🏠 Papa is thuis en mama ook, in de ochtend
+🏠 Papa is thuis en mama ook in de ochtend
 </div>
 
 <div class="item">
-🌳 We gaan samen om 09.00 uur met de nieuwe rolstoel naar het bos
+🌳 We gaan samen om 09:00 uur met de nieuwe rolstoel naar het bos
 </div>
 
 <div class="item">
-💼 Mama werkt vanaf 13.00 uur met de baby's
+💼 Mama werkt vanaf 13:00 uur met de baby's
 </div>
 
 <div class="item">
@@ -91,7 +93,7 @@ h1 {
 </div>
 
 <div class="item">
-🍝 Vanavond eten we rond 17.00 uur gebakken aardappels, witte bonen in tomatensaus en een lekker kippenvleesje
+🍝 Vanavond eten we rond 17:00 uur gebakken aardappels, witte bonen in tomatensaus en een lekker kippenvleesje
 </div>
 
 <div class="footer">
@@ -101,18 +103,35 @@ h1 {
 </div>
 
 <script>
-document.getElementById('datum').innerText =
-new Date().toLocaleDateString(
-'nl-NL',
-{ weekday:'long', day:'numeric', month:'long' }
-);
 
-<script>
+function updateKlok() {
+
+    const nu = new Date();
+
+    document.getElementById('datum').innerText =
+        nu.toLocaleDateString(
+            'nl-NL',
+            {
+                weekday: 'long',
+                day: 'numeric',
+                month: 'long'
+            }
+        );
+
+    document.getElementById('tijd').innerText =
+        nu.toLocaleTimeString(
+            'nl-NL',
+            {
+                hour: '2-digit',
+                minute: '2-digit',
+                second: '2-digit'
+            }
+        );
+}
 
 function updateCountdown() {
 
     const doelDatum = new Date('2026-12-05T17:00:00');
-
     const nu = new Date();
 
     const verschil = doelDatum - nu;
@@ -129,16 +148,16 @@ function updateCountdown() {
     const seconden = Math.floor((verschil / 1000) % 60);
 
     document.getElementById('countdown').innerHTML =
-        dagen + " dagen "
-        + uren + " uur "
-        + minuten + " minuten "
-        + seconden + " seconden";
+        `${dagen} dagen ${uren} uur ${minuten} minuten ${seconden} seconden`;
 }
 
+updateKlok();
 updateCountdown();
+
+setInterval(updateKlok, 1000);
 setInterval(updateCountdown, 1000);
-    
+
 </script>
 
 </body>
-</html>.
+</html>
