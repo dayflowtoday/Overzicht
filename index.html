@@ -64,11 +64,17 @@ h1 {
 
 <div class="card">
 
-<h1>Goedemorgen Sjoerd ☀️ Ik heb dit voor jou gemaakt. Vind je het fijn om hier alles over vandaag te lezen?</h1>
+<h1>Goedemorgen Sjoerd ☀️ </h1>
 
 <div class="datum" id="datum"></div>
+    <div class="item">
+🎁 Pakjesavond begint over:
+<br><br>
+<span id="countdown"></span>
+</div>
 
 <div class="item">
+    Ik heb dit voor jou gemaakt. Vind je het fijn om hier alles over vandaag te lezen?
 🏠 Papa is thuis en mama ook, in de ochtend
 </div>
 
@@ -100,6 +106,38 @@ new Date().toLocaleDateString(
 'nl-NL',
 { weekday:'long', day:'numeric', month:'long' }
 );
+
+<script>
+
+function updateCountdown() {
+
+    const doelDatum = new Date('2026-12-05T17:00:00');
+
+    const nu = new Date();
+
+    const verschil = doelDatum - nu;
+
+    if (verschil <= 0) {
+        document.getElementById('countdown').innerHTML =
+            "🎉 Het is Pakjesavond!";
+        return;
+    }
+
+    const dagen = Math.floor(verschil / (1000 * 60 * 60 * 24));
+    const uren = Math.floor((verschil / (1000 * 60 * 60)) % 24);
+    const minuten = Math.floor((verschil / (1000 * 60)) % 60);
+    const seconden = Math.floor((verschil / 1000) % 60);
+
+    document.getElementById('countdown').innerHTML =
+        dagen + " dagen "
+        + uren + " uur "
+        + minuten + " minuten "
+        + seconden + " seconden";
+}
+
+updateCountdown();
+setInterval(updateCountdown, 1000);
+    
 </script>
 
 </body>
