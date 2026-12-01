@@ -9,7 +9,7 @@
 <style>
 
 body{
-    font-family: Arial, sans-serif;
+    font-family:Arial,sans-serif;
     background:#f5f5f5;
     margin:0;
     padding:20px;
@@ -130,9 +130,11 @@ body{
 let rustmodus = false;
 
 let activiteiten = [
-    { tijd: 8, tekst: "Ontbijt TEST" },
-    { tijd: 10, tekst: "Google werkt" },
-    { tijd: 14, tekst: "Pauze" }
+    { tijd: 8, tekst: "Ontbijt" },
+    { tijd: 9, tekst: "Naar het bos" },
+    { tijd: 13, tekst: "Mama werkt" },
+    { tijd: 17, tekst: "Avondeten" },
+    { tijd: 20, tekst: "Bedtijd" }
 ];
 
 function updateKlok(){
@@ -176,17 +178,101 @@ function updatePlanning(){
         return;
     }
 
+    const nuDatum = new Date();
+
+    const nu =
+        nuDatum.getHours() +
+        nuDatum.getMinutes()/60;
+
+    let volgendeIndex = -1;
+
+    for(let i=0;i<activiteiten.length;i++){
+
+        if(nu < activiteiten[i].tijd){
+
+            volgendeIndex = i;
+            break;
+        }
+    }
+
     let html = "";
 
-    activiteiten.forEach(a => {
+    if(volgendeIndex >= 0){
+
+        const volgende =
+            activiteiten[volgendeIndex];
+
+        const doel = new Date();
+
+        doel.setHours(
+            Math.floor(volgende.tijd),
+            (volgende.tijd % 1) * 60,
+            0,
+            0
+        );
+
+        const verschil = doel - nuDatum;
+
+        const uren =
+            Math.floor(
+                verschil / 3600000
+            );
+
+        const minuten =
+            Math.floor(
+                (verschil % 3600000) / 60000
+            );
 
         html += `
-        <div class="activiteit volgende">
-            ${a.tekst}
+        <div class="zandloper">
+            ⏳ Nog ${uren} uur en ${minuten} minuten
+            <br>
+            tot
+            <br>
+            ${volgende.tekst}
         </div>
         `;
+    }
 
-    });
+    const startIndex =
+        Math.max(0, volgendeIndex - 1);
+
+    const eindIndex =
+        Math.min(
+            activiteiten.length,
+            volgendeIndex + 2
+        );
+
+    for(let i=startIndex;i<eindIndex;i++){
+
+        let klasse = "straks";
+
+        if(i < volgendeIndex){
+            klasse = "geweest";
+        }
+        else if(i === volgendeIndex){
+            klasse = "volgende";
+        }
+
+        const uur =
+            String(Math.floor(activiteiten[i].tijd))
+            .padStart(2,"0");
+
+        const minuut =
+            String(
+                Math.round(
+                (activiteiten[i].tijd -
+                Math.floor(activiteiten[i].tijd))
+                *60
+                )
+            ).padStart(2,"0");
+
+        html += `
+        <div class="activiteit ${klasse}">
+            ${uur}:${minuut} - ${activiteiten[i].tekst}
+        </div>
+        `;
+    }
 
     document.getElementById("planning").innerHTML =
         html;
@@ -196,6 +282,7 @@ updateKlok();
 updatePlanning();
 
 setInterval(updateKlok,60000);
+setInterval(updatePlanning,60000);
 
 </script>
 
