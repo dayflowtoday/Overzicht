@@ -3,113 +3,107 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="robots" content="noindex,nofollow">
 
 <title>Sjoerd Vandaag</title>
 
 <style>
 
-body {
+body{
     font-family: Arial, sans-serif;
-    background: #f4f4f4;
-    margin: 0;
-    padding: 25px;
+    background:#f4f4f4;
+    margin:0;
+    padding:25px;
 }
 
-.card {
-    background: white;
-    max-width: 1000px;
-    margin: auto;
-    padding: 30px;
-    border-radius: 20px;
-    box-shadow: 0 0 15px rgba(0,0,0,.1);
+.card{
+    background:white;
+    max-width:1000px;
+    margin:auto;
+    padding:30px;
+    border-radius:20px;
+    box-shadow:0 0 15px rgba(0,0,0,0.1);
 }
 
-h1 {
-    text-align: center;
-    font-size: 56px;
-    margin-bottom: 10px;
+h1{
+    text-align:center;
+    font-size:58px;
+    margin-bottom:10px;
 }
 
-.datum {
-    text-align: center;
-    font-size: 28px;
-    color: #666;
+.datum{
+    text-align:center;
+    font-size:28px;
+    color:#666;
 }
 
-.tijd {
-    text-align: center;
-    font-size: 80px;
-    font-weight: bold;
-    margin-top: 10px;
-    margin-bottom: 10px;
-    color: #2c3e50;
+.tijd{
+    text-align:center;
+    font-size:80px;
+    font-weight:bold;
+    color:#2c3e50;
 }
 
-.dagdeel {
-    text-align: center;
-    font-size: 36px;
-    font-weight: bold;
-    color: #0078d4;
-    margin-bottom: 30px;
+.dagdeel{
+    text-align:center;
+    font-size:38px;
+    font-weight:bold;
+    color:#0078d4;
+    margin-top:10px;
+    margin-bottom:30px;
 }
 
-.labels {
-    display: flex;
-    justify-content: space-between;
-    font-size: 24px;
-    margin-bottom: 12px;
+.item{
+    font-size:34px;
+    margin:20px 0;
+    padding:20px;
+    background:#e8f4ff;
+    border-radius:15px;
 }
 
-.tijdlijn {
-    position: relative;
-    height: 30px;
-    background: #ddd;
-    border-radius: 20px;
-    margin-bottom: 10px;
+.planning{
+    margin-top:10px;
 }
 
-.marker {
-    position: absolute;
-    top: -8px;
-    width: 45px;
-    height: 45px;
-    background: #0078d4;
-    border-radius: 50%;
-    transition: left 1s;
+.activiteit{
+    margin-top:15px;
+    padding:18px;
+    border-radius:15px;
+    font-size:34px;
 }
 
-.nu {
-    text-align: center;
-    font-size: 24px;
-    font-weight: bold;
-    margin-bottom: 35px;
+.geweest{
+    background:#ededed;
+    color:#666;
 }
 
-.item {
-    font-size: 34px;
-    margin: 20px 0;
-    padding: 18px;
-    background: #e8f4ff;
-    border-radius: 15px;
+.nu{
+    background:#d9ecff;
+    border:5px solid #0078d4;
+    font-weight:bold;
 }
 
-.countdown {
-    text-align: center;
-    font-size: 40px;
-    font-weight: bold;
-    color: #d83b01;
+.straks{
+    background:#eef8ff;
 }
 
-.footer {
-    text-align: center;
-    font-size: 42px;
-    margin-top: 40px;
-    color: green;
+.footer{
+    text-align:center;
+    font-size:42px;
+    margin-top:40px;
+    color:green;
+}
+
+.countdown{
+    font-size:40px;
+    font-weight:bold;
+    text-align:center;
+    color:#d83b01;
+    margin-top:15px;
 }
 
 </style>
 </head>
+
 <body>
 
 <div class="card">
@@ -122,20 +116,6 @@ h1 {
 
 <div class="dagdeel" id="dagdeel"></div>
 
-<div class="labels">
-    <span>🌅 Ochtend</span>
-    <span>☀️ Middag</span>
-    <span>🌙 Avond</span>
-</div>
-
-<div class="tijdlijn">
-    <div id="marker" class="marker"></div>
-</div>
-
-<div class="nu">
-    📍 NU
-</div>
-
 <div class="item">
 
 🎁 Pakjesavond begint over:
@@ -145,23 +125,19 @@ h1 {
 </div>
 
 <div class="item">
+
+📍 Waar zijn we vandaag?
+
+<div id="planning" class="planning"></div>
+
+</div>
+
+<div class="item">
 🏠 Papa is thuis en mama ook in de ochtend
 </div>
 
 <div class="item">
-🌳 Om 09:00 uur gaan we samen met de nieuwe rolstoel naar het bos
-</div>
-
-<div class="item">
-💼 Mama werkt vanaf 13:00 uur met de baby's
-</div>
-
-<div class="item">
-📚 Vandaag heb je geen school
-</div>
-
-<div class="item">
-🍝 Vanavond eten we rond 17:00 uur gebakken aardappels, witte bonen in tomatensaus en een lekker kippenvleesje
+❤️ Ik heb dit voor jou gemaakt zodat je altijd kunt zien wat er vandaag gebeurt.
 </div>
 
 <div class="footer">
@@ -176,38 +152,40 @@ function updateKlok() {
 
     const nu = new Date();
 
-    document.getElementById("datum").innerText =
+    document.getElementById('datum').innerText =
         nu.toLocaleDateString(
-            "nl-NL",
+            'nl-NL',
             {
-                weekday: "long",
-                day: "numeric",
-                month: "long"
+                weekday:'long',
+                day:'numeric',
+                month:'long'
             }
         );
 
-    document.getElementById("tijd").innerText =
+    document.getElementById('tijd').innerText =
         nu.toLocaleTimeString(
-            "nl-NL",
+            'nl-NL',
             {
-                hour: "2-digit",
-                minute: "2-digit"
+                hour:'2-digit',
+                minute:'2-digit'
             }
         );
+
+    const uur = nu.getHours();
 
     let dagdeel = "";
     let groet = "";
 
-    const uur = nu.getHours();
-
     if (uur < 12) {
-        dagdeel = "🌅 OCHTEND";
+        dagdeel = "🌅 Ochtend";
         groet = "Goedemorgen Sjoerd ☀️";
-    } else if (uur < 18) {
-        dagdeel = "☀️ MIDDAG";
+    }
+    else if (uur < 18) {
+        dagdeel = "☀️ Middag";
         groet = "Goedemiddag Sjoerd ☀️";
-    } else {
-        dagdeel = "🌙 AVOND";
+    }
+    else {
+        dagdeel = "🌙 Avond";
         groet = "Goedenavond Sjoerd 🌙";
     }
 
@@ -217,25 +195,27 @@ function updateKlok() {
 
 function updateCountdown() {
 
-    const doelDatum = new Date("2026-12-05T17:00:00");
+    const doel = new Date("2026-12-05T17:00:00");
     const nu = new Date();
 
-    const verschil = doelDatum - nu;
+    const verschil = doel - nu;
 
     if (verschil <= 0) {
+
         document.getElementById("countdown").innerText =
             "🎉 Het is Pakjesavond!";
+
         return;
     }
 
     const dagen =
-        Math.floor(verschil / (1000 * 60 * 60 * 24));
+        Math.floor(verschil / (1000*60*60*24));
 
     const uren =
-        Math.floor((verschil / (1000 * 60 * 60)) % 24);
+        Math.floor((verschil / (1000*60*60)) % 24);
 
     const minuten =
-        Math.floor((verschil / (1000 * 60)) % 60);
+        Math.floor((verschil / (1000*60)) % 60);
 
     document.getElementById("countdown").innerText =
         dagen + " dagen " +
@@ -243,36 +223,94 @@ function updateCountdown() {
         minuten + " minuten";
 }
 
-function updateDaglijn() {
+function updatePlanning() {
 
-    const nu = new Date();
+    const nu =
+        new Date().getHours() +
+        (new Date().getMinutes()/60);
 
-    const minutenNu =
-        nu.getHours() * 60 +
-        nu.getMinutes();
+    const activiteiten = [
 
-    const start = 7 * 60;
-    const eind = 21 * 60;
+        {
+            tijd:8,
+            tekst:"🍞 Ontbijt"
+        },
 
-    let percentage =
-        (minutenNu - start) /
-        (eind - start);
+        {
+            tijd:9,
+            tekst:"🌳 Naar het bos"
+        },
 
-    percentage =
-        Math.max(0,
-        Math.min(percentage, 1));
+        {
+            tijd:13,
+            tekst:"💼 Mama gaat werken"
+        },
 
-    document.getElementById("marker").style.left =
-        `calc(${percentage * 100}% - 22px)`;
+        {
+            tijd:17,
+            tekst:"🍝 Avondeten"
+        },
+
+        {
+            tijd:20,
+            tekst:"🛏️ Bedtijd"
+        }
+
+    ];
+
+    let html = "";
+
+    for(let i = 0; i < activiteiten.length; i++){
+
+        const huidige = activiteiten[i];
+        const volgende = activiteiten[i+1];
+
+        if(
+            nu >= huidige.tijd &&
+            (!volgende || nu < volgende.tijd)
+        ){
+
+            html +=
+            `<div class="activiteit nu">
+            🔵 NU<br>
+            ${huidige.tekst}
+            </div>`;
+
+        }
+
+        else if(nu < huidige.tijd){
+
+            html +=
+            `<div class="activiteit straks">
+            ➡️ DAARNA<br>
+            ${huidige.tekst}
+            </div>`;
+
+        }
+
+        else{
+
+            html +=
+            `<div class="activiteit geweest">
+            ✅ Klaar<br>
+            ${huidige.tekst}
+            </div>`;
+
+        }
+
+    }
+
+    document.getElementById("planning").innerHTML = html;
+
 }
 
 updateKlok();
 updateCountdown();
-updateDaglijn();
+updatePlanning();
 
 setInterval(updateKlok, 60000);
 setInterval(updateCountdown, 1000);
-setInterval(updateDaglijn, 60000);
+setInterval(updatePlanning, 60000);
 
 </script>
 
