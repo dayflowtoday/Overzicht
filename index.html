@@ -130,18 +130,18 @@ body{
 let rustmodus = false;
 let activiteiten = [];
 
-cconst CSV_URL =
+const CSV_URL =
 "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ-2ukQA7OoMXUQsgsLpfSoRtn-pCeByZgNkFScrvxwvBSvIVFLPxTJ1Aigm9etjnJkdVwZ-K4_kuiA/pub?output=csv";
 
 async function laadPlanning() {
 
-    try {
+ try {
 
-     const csv = await response.text();
+    const response = await fetch(CSV_URL);
 
-alert(csv);
+    const csv = await response.text();
 
-const regels = csv.trim().split("\n");
+    const regels = csv.trim().split("\n");
 
         activiteiten = [];
 
