@@ -130,7 +130,19 @@ body{
 let rustmodus = false;
 
 let activiteiten = [];
-async function laadPlanning(){
+    let laatsteGong = "";
+async function laadPlanning()
+function speelGong(){
+
+    const audio = new Audio(
+        "https://actions.google.com/sounds/v1/bells/gong.ogg"
+    );
+
+    audio.volume = 0.4;
+
+    audio.play();
+
+}{
 
     const response = await fetch(
         "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ-2ukQA7OoMXUQsgsLpfSoRtn-pCeByZgNkFScrvxwvBSvIVFLPxTJ1Aigm9etjnJkdVwZ-K4_kuiA/pub?output=csv"
@@ -266,6 +278,19 @@ if(
     minutenTot <= volgende.waarschuwing &&
     minutenTot > 0
 ){
+    const sleutel =
+    volgende.tijdTekst +
+    volgende.tekst;
+
+if(
+    laatsteGong !== sleutel
+){
+
+    speelGong();
+
+    laatsteGong = sleutel;
+
+}
 
     meldingHtml =
     `
@@ -307,14 +332,15 @@ if(
             );
 
         html += `
-        <div class="zandloper">
-            ⏳ Nog ${activiteiten[i].tijdTekst}
-            <br>
-            tot
-            <br>
-            ${volgende.tekst}
-        </div>
-        `;
+<div class="zandloper">
+    ⏳ Nog ${uren} uur en ${minuten} minuten
+    <br>
+    tot
+    <br>
+    ${volgende.icoon}
+    ${volgende.tekst}
+</div>
+`;
     }
 
     const startIndex =
