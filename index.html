@@ -109,4 +109,279 @@ body{
 
     <div id="tijd" class="tijd"></div>
 
-   
+    <div class="status">
+
+        <button class="doen" onclick="toonPlanning()">
+            😊 Ik wil iets doen
+        </button>
+
+        <button class="rusten" onclick="toonRust()">
+            😴 Ik wil even niets
+        </button>
+
+    </div>
+
+    <div id="planning"></div>
+
+</div>
+
+<script>
+
+let rustmodus = false;
+let activiteiten = [];
+
+const CSV_URL =
+"https://docs.google.com/spreadsheets/d/e/2PACX-1vQ-2ukQA7OoMXUQsgsLpfSoRtn-pCeByZgNkFScrvxwvBSvIVFLPxTJ1Aigm9etjnJkdVwZ-K4_kuiA/pub?output=csv";
+
+async function laadPlanning() {
+
+    try {
+
+        const response = await fetch(CSV_URL);
+
+        const csv = await response.text();
+
+        const regels =
+            csv.trim().split("\n");
+
+        activiteiten = [];
+
+        for(let i = 1; i < regels.length; i++){
+
+            const delen =
+                regels[i].split(",");
+
+            if(delen.length < 2){
+                continue;
+            }
+
+            const tijdTekst =
+                delen[0].trim();
+
+            const tekst =
+                delen[1].trim();
+
+            const tijdDelen =
+                tijdTekst.split(":");
+
+            if(tijdDelen.length !== 2){
+                continue;
+            }
+
+            const uur =
+                parseInt(tijdDelen[0]);
+
+            const minuut =
+                parseInt(tijdDelen[1]);
+
+            activiteiten.push({
+                tijd: uur + minuut / 60,
+                tekst: tekst
+            });
+
+        }
+
+        updatePlanning();
+
+    }
+    catch(error){
+
+        console.log(error);
+
+        document.getElementById("planning").innerHTML =
+        `
+        <div class="rustscherm">
+            ⚠️ Planning kon niet worden geladen
+        </div>
+        `;
+
+    }
+
+}
+
+function updateKlok(){
+
+    const nu = new Date();
+
+    document.getElementById("tijd").innerText =
+        nu.toLocaleTimeString(
+            "nl-NL",
+            {
+                hour:"2-digit",
+                minute:"2-digit"
+            }
+        );
+
+}
+
+function toonRust(){
+
+    rustmodus = true;
+
+    document.getElementById("planning").innerHTML =
+    `
+    <div class="rustscherm">
+        🌿<br><br>
+        Even niets.<br>
+        Dat is goed.
+    </div>
+    `;
+
+}
+
+function toonPlanning(){
+
+    rustmodus = false;
+
+    updatePlanning();
+
+}
+
+function updatePlanning(){
+
+    if(rustmodus){
+        return;
+    }
+
+    if(activiteiten.length === 0){
+
+        document.getElementById("planning").innerHTML =
+        `
+        <div class="rustscherm">
+            Planning laden...
+        </div>
+        `;
+
+        return;
+
+    }
+
+    const nuDatum = new Date();
+
+    const nu =
+        nuDatum.getHours() +
+        nuDatum.getMinutes() / 60;
+
+    let volgendeIndex = -1;
+
+    for(let i = 0; i < activiteiten.length; i++){
+
+        if(nu < activiteiten[i].tijd){
+
+            volgendeIndex = i;
+            break;
+
+        }
+
+    }
+
+    let html = "";
+
+    if(volgendeIndex >= 0){
+
+        const volgende =
+            activiteiten[volgendeIndex];
+
+        const doel = new Date();
+
+        doel.setHours(
+            Math.floor(volgende.tijd),
+            (volgende.tijd % 1) * 60,
+            0,
+            0
+        );
+
+        const verschil = doel - nuDatum;
+
+        const uren =
+            Math.floor(verschil / 3600000);
+
+        const minuten =
+            Math.floor(
+                (verschil % 3600000) / 60000
+            );
+
+        html += `
+        <div class="zandloper">
+            ⏳ Nog ${uren} uur en ${minuten} minuten
+            <br>
+            tot
+            <br>
+            ${volgende.tekst}
+        </div>
+        `;
+    }
+
+    const startIndex =
+        Math.max(0, volgendeIndex - 1);
+
+    const eindIndex =
+        Math.min(
+            activiteiten.length,
+            volgendeIndex + 2
+        );
+
+    for(let i = startIndex; i < eindIndex; i++){
+
+        const activiteit =
+            activiteiten[i];
+
+        const uur =
+            String(
+                Math.floor(
+                    activiteit.tijd
+                )
+            ).padStart(2,"0");
+
+        const minuut =
+            String(
+                Math.round(
+                    (activiteit.tijd -
+                    Math.floor(
+                        activiteit.tijd
+                    )) * 60
+                )
+            ).padStart(2,"0");
+
+        let klasse = "straks";
+
+        if(i < volgendeIndex){
+            klasse = "geweest";
+        }
+        else if(i === volgendeIndex){
+            klasse = "volgende";
+        }
+
+        html += `
+        <div class="activiteit ${klasse}">
+            ${uur}:${minuut} - ${activiteit.tekst}
+        </div>
+        `;
+    }
+
+    if(volgendeIndex === -1){
+
+        html = `
+        <div class="rustscherm">
+            🌙<br><br>
+            Vandaag is klaar.
+        </div>
+        `;
+
+    }
+
+    document.getElementById("planning").innerHTML =
+        html;
+
+}
+
+updateKlok();
+laadPlanning();
+
+setInterval(updateKlok,60000);
+setInterval(laadPlanning,60000);
+
+</script>
+
+</body>
+</html>
