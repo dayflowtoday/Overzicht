@@ -172,16 +172,16 @@ async function laadPlanning(){
             delen[0].trim();
 
         const tekst =
-    delen[1]?.trim() || "";
+    (delen[1] || "").trim();
 
 const voorbereiden =
-    delen[2]?.trim() || "";
+    (delen[1] || "").trim();
 
 const waarschuwing =
     parseInt(delen[3]) || 0;
 
 const icoon =
-    delen[4]?.trim() || "";
+    (delen[4] || "").trim();
 
         const [uur,minuut] =
             tijd.split(":");
