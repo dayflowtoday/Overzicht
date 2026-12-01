@@ -143,18 +143,6 @@ function speelGong(){
 
 }
 
-function speelGong(){
-
-    const audio = new Audio(
-        "https://actions.google.com/sounds/v1/bells/gong.ogg"
-    );
-
-    audio.volume = 0.4;
-
-    audio.play();
-
-}
-
 async function laadPlanning(){
 
     const response = await fetch(
@@ -294,9 +282,9 @@ if(
     minutenTot > 0
 ){
    const sleutel =
-    nieuwe Date().toDateString() +
+    new Date().toDateString() +
     volgende.tijdTekst +
-    volgende.tekst;;
+    volgende.tekst;
 
 if(
     laatsteGong !== sleutel
@@ -394,7 +382,7 @@ if(
 
         html += `
         <div class="activiteit ${klasse}">
-            ${uur}:${minuut} - ${activiteiten[i].tekst}
+            ${activiteiten[i].tijdTekst} - ${activiteiten[i].tekst}
         </div>
         `;
     }
