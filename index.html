@@ -137,12 +137,11 @@ async function laadPlanning() {
 
     try {
 
-        const response = await fetch(CSV_URL);
+     const csv = await response.text();
 
-        const csv = await response.text();
+alert(csv);
 
-        const regels =
-            csv.trim().split("\n");
+const regels = csv.trim().split("\n");
 
         activiteiten = [];
 
