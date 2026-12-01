@@ -8,16 +8,17 @@
 <title>Sjoerd Vandaag</title>
 
 <style>
+
 body {
     font-family: Arial, sans-serif;
     background: #f4f4f4;
     margin: 0;
-    padding: 30px;
+    padding: 25px;
 }
 
 .card {
     background: white;
-    max-width: 900px;
+    max-width: 1000px;
     margin: auto;
     padding: 30px;
     border-radius: 20px;
@@ -27,77 +28,136 @@ body {
 h1 {
     text-align: center;
     font-size: 56px;
+    margin-bottom: 10px;
 }
 
 .datum {
     text-align: center;
     font-size: 28px;
     color: #666;
-    margin-bottom: 15px;
 }
 
 .tijd {
     text-align: center;
     font-size: 80px;
     font-weight: bold;
+    margin-top: 10px;
+    margin-bottom: 10px;
     color: #2c3e50;
+}
+
+.dagdeel {
+    text-align: center;
+    font-size: 36px;
+    font-weight: bold;
+    color: #0078d4;
     margin-bottom: 30px;
+}
+
+.labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.tijdlijn {
+    position: relative;
+    height: 30px;
+    background: #ddd;
+    border-radius: 20px;
+    margin-bottom: 10px;
+}
+
+.marker {
+    position: absolute;
+    top: -8px;
+    width: 45px;
+    height: 45px;
+    background: #0078d4;
+    border-radius: 50%;
+    transition: left 1s;
+}
+
+.nu {
+    text-align: center;
+    font-size: 24px;
+    font-weight: bold;
+    margin-bottom: 35px;
 }
 
 .item {
     font-size: 34px;
     margin: 20px 0;
-    padding: 15px;
+    padding: 18px;
     background: #e8f4ff;
-    border-radius: 12px;
+    border-radius: 15px;
+}
+
+.countdown {
+    text-align: center;
+    font-size: 40px;
+    font-weight: bold;
+    color: #d83b01;
 }
 
 .footer {
     text-align: center;
     font-size: 42px;
     margin-top: 40px;
+    color: green;
 }
+
 </style>
 </head>
-
 <body>
 
 <div class="card">
 
-<h1>Goedemorgen Sjoerd ☀️</h1>
+<h1 id="groet">Goedemorgen Sjoerd ☀️</h1>
 
 <div class="datum" id="datum"></div>
 
 <div class="tijd" id="tijd"></div>
 
-<div class="item">
-🎁 Pakjesavond begint over:
-<br><br>
-<strong id="countdown"></strong>
+<div class="dagdeel" id="dagdeel"></div>
+
+<div class="labels">
+    <span>🌅 Ochtend</span>
+    <span>☀️ Middag</span>
+    <span>🌙 Avond</span>
 </div>
 
-    <div class="item">
-📚 Vandaag heb je geen school
+<div class="tijdlijn">
+    <div id="marker" class="marker"></div>
 </div>
-    
+
+<div class="nu">
+    📍 NU
+</div>
+
+<div class="item">
+
+🎁 Pakjesavond begint over:
+
+<div id="countdown" class="countdown"></div>
+
+</div>
+
 <div class="item">
 🏠 Papa is thuis en mama ook in de ochtend
 </div>
 
-    <div class="item">
-🏠 Je gaat om 08.45 uur in de schuur op de loopband wandelen met mama
+<div class="item">
+🌳 Om 09:00 uur gaan we samen met de nieuwe rolstoel naar het bos
 </div>
 
 <div class="item">
-🌳 Je gaat met mama om 10.30 uur naar de kapper
+💼 Mama werkt vanaf 13:00 uur met de baby's
 </div>
 
 <div class="item">
-💼 Mama gaat om 14:00 uur weg voor een prik tegen de griep en is om 16.00 uur weer terug
-</div>
-
-    <div class="item">
-🏠 Je gaat om 14.30 met papa met de rolstoel naar het bos
+📚 Vandaag heb je geen school
 </div>
 
 <div class="item">
@@ -116,54 +176,103 @@ function updateKlok() {
 
     const nu = new Date();
 
-    document.getElementById('datum').innerText =
+    document.getElementById("datum").innerText =
         nu.toLocaleDateString(
-            'nl-NL',
+            "nl-NL",
             {
-                weekday: 'long',
-                day: 'numeric',
-                month: 'long'
+                weekday: "long",
+                day: "numeric",
+                month: "long"
             }
         );
 
-    document.getElementById('tijd').innerText =
+    document.getElementById("tijd").innerText =
         nu.toLocaleTimeString(
-            'nl-NL',
+            "nl-NL",
             {
-                hour: '2-digit',
-                minute: '2-digit',
-                second: '2-digit'
+                hour: "2-digit",
+                minute: "2-digit"
             }
         );
+
+    let dagdeel = "";
+    let groet = "";
+
+    const uur = nu.getHours();
+
+    if (uur < 12) {
+        dagdeel = "🌅 OCHTEND";
+        groet = "Goedemorgen Sjoerd ☀️";
+    } else if (uur < 18) {
+        dagdeel = "☀️ MIDDAG";
+        groet = "Goedemiddag Sjoerd ☀️";
+    } else {
+        dagdeel = "🌙 AVOND";
+        groet = "Goedenavond Sjoerd 🌙";
+    }
+
+    document.getElementById("dagdeel").innerText = dagdeel;
+    document.getElementById("groet").innerText = groet;
 }
 
 function updateCountdown() {
 
-    const doelDatum = new Date('2026-12-05T17:00:00');
+    const doelDatum = new Date("2026-12-05T17:00:00");
     const nu = new Date();
 
     const verschil = doelDatum - nu;
 
     if (verschil <= 0) {
-        document.getElementById('countdown').innerHTML =
+        document.getElementById("countdown").innerText =
             "🎉 Het is Pakjesavond!";
         return;
     }
 
-    const dagen = Math.floor(verschil / (1000 * 60 * 60 * 24));
-    const uren = Math.floor((verschil / (1000 * 60 * 60)) % 24);
-    const minuten = Math.floor((verschil / (1000 * 60)) % 60);
-    const seconden = Math.floor((verschil / 1000) % 60);
+    const dagen =
+        Math.floor(verschil / (1000 * 60 * 60 * 24));
 
-    document.getElementById('countdown').innerHTML =
-        `${dagen} dagen ${uren} uur ${minuten} minuten ${seconden} seconden`;
+    const uren =
+        Math.floor((verschil / (1000 * 60 * 60)) % 24);
+
+    const minuten =
+        Math.floor((verschil / (1000 * 60)) % 60);
+
+    document.getElementById("countdown").innerText =
+        dagen + " dagen " +
+        uren + " uur " +
+        minuten + " minuten";
+}
+
+function updateDaglijn() {
+
+    const nu = new Date();
+
+    const minutenNu =
+        nu.getHours() * 60 +
+        nu.getMinutes();
+
+    const start = 7 * 60;
+    const eind = 21 * 60;
+
+    let percentage =
+        (minutenNu - start) /
+        (eind - start);
+
+    percentage =
+        Math.max(0,
+        Math.min(percentage, 1));
+
+    document.getElementById("marker").style.left =
+        `calc(${percentage * 100}% - 22px)`;
 }
 
 updateKlok();
 updateCountdown();
+updateDaglijn();
 
-setInterval(updateKlok, 1000);
+setInterval(updateKlok, 60000);
 setInterval(updateCountdown, 1000);
+setInterval(updateDaglijn, 60000);
 
 </script>
 
