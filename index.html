@@ -175,6 +175,9 @@ const icoon =
     tijd:
         parseInt(uur) +
         parseInt(minuut) / 60,
+
+    tijdTekst: tijd,
+
     tekst: tekst,
     voorbereiden: voorbereiden,
     waarschuwing: waarschuwing,
@@ -305,7 +308,7 @@ if(
 
         html += `
         <div class="zandloper">
-            ⏳ Nog ${uren} uur en ${minuten} minuten
+            ⏳ Nog ${activiteiten[i].tijdTekst}
             <br>
             tot
             <br>
