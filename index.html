@@ -134,35 +134,64 @@ body{
 
 let rustmodus = false;
 
-const activiteiten = [
+let activiteiten = [];
+async function laadPlanning() {
 
-    {
-        tijd:8,
-        tekst:"Ontbijt"
-    },
+    try {
 
-    {
-        tijd:9,
-        tekst:"Naar het bos"
-    },
+        const response = await fetch(
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ-2ukQA7OoMXUQsgsLpfSoRtn-pCeByZgNkFScrvxwvBSvIVFLPxTJ1Aigm9etjnJkdVwZ-K4_kuiA/pub?output=csv"
+        );
 
-    {
-        tijd:13,
-        tekst:"Mama werkt"
-    },
+        const csv = await response.text();
 
-    {
-        tijd:17,
-        tekst:"Avondeten"
-    },
+        const regels = csv.trim().split("\n");
 
-    {
-        tijd:20,
-        tekst:"Bedtijd"
+        activiteiten = [];
+
+        for(let i = 1; i < regels.length; i++){
+
+            const delen = regels[i].split(",");
+
+            if(delen.length < 2){
+                continue;
+            }
+
+            const tijdTekst =
+                delen[0].trim();
+
+            const activiteit =
+                delen[1].trim();
+
+            const [uur,minuut] =
+                tijdTekst.split(":");
+
+            activiteiten.push({
+
+                tijd:
+                    parseInt(uur) +
+                    parseInt(minuut) / 60,
+
+                tekst:
+                    activiteit
+
+            });
+
+        }
+
+        updatePlanning();
+
+    }
+    catch(error){
+
+        console.log(
+            "Planning laden mislukt",
+            error
+        );
+
     }
 
-];
-
+}
 function updateKlok(){
 
     const nu = new Date();
@@ -348,10 +377,15 @@ function updatePlanning(){
 }
 
 updateKlok();
-updatePlanning();
+
+laadPlanning();
 
 setInterval(updateKlok,60000);
-setInterval(updatePlanning,60000);
+
+setInterval(
+    laadPlanning,
+    60000
+);
 
 </script>
 
