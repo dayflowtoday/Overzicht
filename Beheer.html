@@ -1,1 +1,74 @@
+<!DOCTYPE html>
+<html lang="nl">
 
+<head>
+<meta charset="UTF-8">
+<title>Planning Beheer</title>
+
+<style>
+
+body{
+    font-family:Arial;
+    max-width:800px;
+    margin:auto;
+    padding:20px;
+}
+
+.rij{
+    display:flex;
+    gap:10px;
+    margin-bottom:10px;
+}
+
+input{
+    padding:10px;
+    font-size:20px;
+}
+
+button{
+    padding:12px;
+    font-size:20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+<h1>Dagplanning</h1>
+
+<div id="activiteiten"></div>
+
+<button onclick="voegToe()">
+➕ Activiteit toevoegen
+</button>
+
+<script>
+
+function voegToe(){
+
+    const div =
+        document.createElement("div");
+
+    div.className = "rij";
+
+    div.innerHTML = `
+        <input type="time">
+        <input type="text"
+        placeholder="Activiteit">
+    `;
+
+    document
+    .getElementById("activiteiten")
+    .appendChild(div);
+
+}
+
+voegToe();
+
+</script>
+
+</body>
+
+</html>
