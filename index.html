@@ -157,20 +157,27 @@ async function laadPlanning(){
             delen[0].trim();
 
         const tekst =
-            delen[1].trim();
+    delen[1]?.trim() || "";
+
+const voorbereiden =
+    delen[2]?.trim() || "";
+
+const waarschuwing =
+    parseInt(delen[3]) || 0;
+
+const icoon =
+    delen[4]?.trim() || "";
 
         const [uur,minuut] =
             tijd.split(":");
 
         activiteiten.push({
-
-            tijd:
-                parseInt(uur) +
-                parseInt(minuut)/60,
-
-            tekst: tekst
-
-        });
+    tijd: uur + minuut / 60,
+    tekst: tekst,
+    voorbereiden: voorbereiden,
+    waarschuwing: waarschuwing,
+    icoon: icoon
+});
 
     }
 
@@ -235,9 +242,42 @@ function updatePlanning(){
         }
     }
 
-    let html = "";
+    let meldingHtml = "";
 
     if(volgendeIndex >= 0){
+        const volgende =
+    activiteiten[volgendeIndex];
+
+const minutenTot =
+    Math.floor(
+        (
+            (volgende.tijd - nu)
+            * 60
+        )
+    );
+
+if(
+    minutenTot <= volgende.waarschuwing &&
+    minutenTot > 0
+){
+
+    meldingHtml =
+    `
+    <div class="zandloper"
+         style="background:#fff8c6;color:#a05a00;">
+        ⏳ Over ${minutenTot} minuten
+
+        <br><br>
+
+        ${volgende.voorbereiden}
+
+        <br><br>
+
+        ${volgende.icoon}
+        ${volgende.tekst}
+    </div>
+    `;
+}
 
         const volgende =
             activiteiten[volgendeIndex];
@@ -315,7 +355,7 @@ function updatePlanning(){
     }
 
     document.getElementById("planning").innerHTML =
-        html;
+    meldingHtml + html;
 }
 
 updateKlok();
