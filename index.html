@@ -172,7 +172,9 @@ const icoon =
             tijd.split(":");
 
         activiteiten.push({
-    tijd: uur + minuut / 60,
+    tijd:
+        parseInt(uur) +
+        parseInt(minuut) / 60,
     tekst: tekst,
     voorbereiden: voorbereiden,
     waarschuwing: waarschuwing,
