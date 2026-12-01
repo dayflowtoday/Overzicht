@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="nl">
+
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -9,308 +10,348 @@
 <style>
 
 body{
-    font-family: Arial, sans-serif;
-    background:#f4f4f4;
+    font-family:Arial,sans-serif;
+    background:#f5f5f5;
     margin:0;
-    padding:25px;
+    padding:20px;
 }
 
 .card{
-    background:white;
-    max-width:1000px;
+    max-width:900px;
     margin:auto;
-    padding:30px;
+    background:white;
     border-radius:20px;
-    box-shadow:0 0 15px rgba(0,0,0,0.1);
-}
-
-h1{
-    text-align:center;
-    font-size:58px;
-    margin-bottom:10px;
-}
-
-.datum{
-    text-align:center;
-    font-size:28px;
-    color:#666;
+    padding:30px;
+    box-shadow:0 0 15px rgba(0,0,0,0.08);
 }
 
 .tijd{
     text-align:center;
-    font-size:80px;
+    font-size:90px;
     font-weight:bold;
     color:#2c3e50;
+    margin-bottom:25px;
 }
 
-.dagdeel{
-    text-align:center;
-    font-size:38px;
-    font-weight:bold;
-    color:#0078d4;
-    margin-top:10px;
-    margin-bottom:30px;
+.status{
+    display:flex;
+    gap:15px;
+    margin-bottom:25px;
 }
 
-.item{
-    font-size:34px;
-    margin:20px 0;
-    padding:20px;
-    background:#e8f4ff;
+.status button{
+    flex:1;
+    border:none;
     border-radius:15px;
+    padding:20px;
+    font-size:28px;
+    font-weight:bold;
+    cursor:pointer;
 }
 
-.planning{
-    margin-top:10px;
+.doen{
+    background:#d9ecff;
+}
+
+.rusten{
+    background:#ffe9d6;
+}
+
+.zandloper{
+    text-align:center;
+    background:#fff4eb;
+    border-radius:15px;
+    padding:25px;
+    font-size:42px;
+    font-weight:bold;
+    color:#d83b01;
+    margin-bottom:25px;
 }
 
 .activiteit{
-    margin-top:15px;
+    font-size:38px;
+    font-weight:bold;
     padding:18px;
     border-radius:15px;
-    font-size:34px;
+    margin-bottom:12px;
 }
 
 .geweest{
-    background:#ededed;
-    color:#666;
+    background:#e8f7e8;
+    color:#008000;
 }
 
-.nu{
+.volgende{
     background:#d9ecff;
-    border:5px solid #0078d4;
-    font-weight:bold;
+    border:4px solid #0078d4;
+    color:#003b75;
 }
 
 .straks{
-    background:#eef8ff;
+    background:#f0f0f0;
+    color:#666;
 }
 
-.footer{
+.rustscherm{
     text-align:center;
-    font-size:42px;
-    margin-top:40px;
-    color:green;
-}
-
-.countdown{
-    font-size:40px;
-    font-weight:bold;
-    text-align:center;
-    color:#d83b01;
-    margin-top:15px;
+    font-size:52px;
+    color:#666;
+    padding:70px 20px;
+    line-height:1.6;
 }
 
 </style>
+
 </head>
 
 <body>
 
 <div class="card">
 
-<h1 id="groet">Goedemorgen Sjoerd ☀️</h1>
+    <div id="tijd" class="tijd"></div>
 
-<div class="datum" id="datum"></div>
+    <div class="status">
 
-<div class="tijd" id="tijd"></div>
+        <button
+            class="doen"
+            onclick="toonPlanning()">
+            😊 Ik wil iets doen
+        </button>
 
-<div class="dagdeel" id="dagdeel"></div>
+        <button
+            class="rusten"
+            onclick="toonRust()">
+            😴 Ik wil even niets
+        </button>
 
-<div class="item">
+    </div>
 
-🎁 Pakjesavond begint over:
-
-<div id="countdown" class="countdown"></div>
-
-</div>
-
-<div class="item">
-
-📍 Waar zijn we vandaag?
-
-<div id="planning" class="planning"></div>
-
-</div>
-
-<div class="item">
-🏠 Papa is thuis en mama ook in de ochtend
-</div>
-
-<div class="item">
-❤️ Ik heb dit voor jou gemaakt zodat je altijd kunt zien wat er vandaag gebeurt.
-</div>
-
-<div class="footer">
-❤️ Alles is goed
-</div>
+    <div id="planning"></div>
 
 </div>
 
 <script>
 
-function updateKlok() {
+let rustmodus = false;
+
+const activiteiten = [
+
+    {
+        tijd:8,
+        tekst:"Ontbijt"
+    },
+
+    {
+        tijd:9,
+        tekst:"Naar het bos"
+    },
+
+    {
+        tijd:13,
+        tekst:"Mama werkt"
+    },
+
+    {
+        tijd:17,
+        tekst:"Avondeten"
+    },
+
+    {
+        tijd:20,
+        tekst:"Bedtijd"
+    }
+
+];
+
+function updateKlok(){
 
     const nu = new Date();
 
-    document.getElementById('datum').innerText =
-        nu.toLocaleDateString(
-            'nl-NL',
-            {
-                weekday:'long',
-                day:'numeric',
-                month:'long'
-            }
-        );
-
-    document.getElementById('tijd').innerText =
+    document.getElementById("tijd").innerText =
         nu.toLocaleTimeString(
-            'nl-NL',
+            "nl-NL",
             {
-                hour:'2-digit',
-                minute:'2-digit'
+                hour:"2-digit",
+                minute:"2-digit"
             }
         );
 
-    const uur = nu.getHours();
-
-    let dagdeel = "";
-    let groet = "";
-
-    if (uur < 12) {
-        dagdeel = "🌅 Ochtend";
-        groet = "Goedemorgen Sjoerd ☀️";
-    }
-    else if (uur < 18) {
-        dagdeel = "☀️ Middag";
-        groet = "Goedemiddag Sjoerd ☀️";
-    }
-    else {
-        dagdeel = "🌙 Avond";
-        groet = "Goedenavond Sjoerd 🌙";
-    }
-
-    document.getElementById("dagdeel").innerText = dagdeel;
-    document.getElementById("groet").innerText = groet;
 }
 
-function updateCountdown() {
+function toonRust(){
 
-    const doel = new Date("2026-12-05T17:00:00");
-    const nu = new Date();
+    rustmodus = true;
 
-    const verschil = doel - nu;
+    document.getElementById("planning").innerHTML =
+    `
+    <div class="rustscherm">
+        🌿<br><br>
+        Even niets.<br>
+        Dat is goed.
+    </div>
+    `;
 
-    if (verschil <= 0) {
+}
 
-        document.getElementById("countdown").innerText =
-            "🎉 Het is Pakjesavond!";
+function toonPlanning(){
 
+    rustmodus = false;
+
+    updatePlanning();
+
+}
+
+function updatePlanning(){
+
+    if(rustmodus){
         return;
     }
 
-    const dagen =
-        Math.floor(verschil / (1000*60*60*24));
-
-    const uren =
-        Math.floor((verschil / (1000*60*60)) % 24);
-
-    const minuten =
-        Math.floor((verschil / (1000*60)) % 60);
-
-    document.getElementById("countdown").innerText =
-        dagen + " dagen " +
-        uren + " uur " +
-        minuten + " minuten";
-}
-
-function updatePlanning() {
+    const nuDatum = new Date();
 
     const nu =
-        new Date().getHours() +
-        (new Date().getMinutes()/60);
+        nuDatum.getHours() +
+        nuDatum.getMinutes()/60;
 
-    const activiteiten = [
+    let volgendeIndex = -1;
 
-        {
-            tijd:8,
-            tekst:"🍞 Ontbijt"
-        },
+    for(let i=0;i<activiteiten.length;i++){
 
-        {
-            tijd:9,
-            tekst:"🌳 Naar het bos"
-        },
+        if(nu < activiteiten[i].tijd){
 
-        {
-            tijd:13,
-            tekst:"💼 Mama gaat werken"
-        },
+            volgendeIndex = i;
+            break;
 
-        {
-            tijd:17,
-            tekst:"🍝 Avondeten"
-        },
-
-        {
-            tijd:20,
-            tekst:"🛏️ Bedtijd"
         }
 
-    ];
+    }
 
     let html = "";
 
-    for(let i = 0; i < activiteiten.length; i++){
+    if(volgendeIndex >= 0){
 
-        const huidige = activiteiten[i];
-        const volgende = activiteiten[i+1];
+        const volgende = activiteiten[volgendeIndex];
 
-        if(
-            nu >= huidige.tijd &&
-            (!volgende || nu < volgende.tijd)
-        ){
+        const doel = new Date();
+
+        doel.setHours(
+            Math.floor(volgende.tijd),
+            (volgende.tijd % 1) * 60,
+            0,
+            0
+        );
+
+        const verschil = doel - nuDatum;
+
+        const uren =
+            Math.floor(
+                verschil / (1000*60*60)
+            );
+
+        const minuten =
+            Math.floor(
+                (verschil / (1000*60)) % 60
+            );
+
+        html +=
+        `
+        <div class="zandloper">
+            ⏳ Nog ${uren} uur en ${minuten} minuten
+            <br>
+            tot
+            <br>
+            ${volgende.tekst}
+        </div>
+        `;
+    }
+
+    const startIndex =
+        Math.max(0, volgendeIndex - 1);
+
+    const eindIndex =
+        Math.min(
+            activiteiten.length,
+            volgendeIndex + 2
+        );
+
+    for(let i=startIndex;i<eindIndex;i++){
+
+        const activiteit =
+            activiteiten[i];
+
+        const uur =
+            String(
+                Math.floor(
+                    activiteit.tijd
+                )
+            ).padStart(2,"0");
+
+        const minuten =
+            String(
+                Math.round(
+                (activiteit.tijd -
+                Math.floor(
+                    activiteit.tijd
+                )) * 60
+                )
+            ).padStart(2,"0");
+
+        const tijd =
+            uur + ":" + minuten;
+
+        if(i < volgendeIndex){
 
             html +=
-            `<div class="activiteit nu">
-            🔵 NU<br>
-            ${huidige.tekst}
-            </div>`;
-
+            `
+            <div class="activiteit geweest">
+                ${tijd} - ${activiteit.tekst}
+            </div>
+            `;
         }
 
-        else if(nu < huidige.tijd){
+        else if(i === volgendeIndex){
 
             html +=
-            `<div class="activiteit straks">
-            ➡️ DAARNA<br>
-            ${huidige.tekst}
-            </div>`;
-
+            `
+            <div class="activiteit volgende">
+                ${tijd} - ${activiteit.tekst}
+            </div>
+            `;
         }
 
         else{
 
             html +=
-            `<div class="activiteit geweest">
-            ✅ Klaar<br>
-            ${huidige.tekst}
-            </div>`;
-
+            `
+            <div class="activiteit straks">
+                ${tijd} - ${activiteit.tekst}
+            </div>
+            `;
         }
 
     }
 
-    document.getElementById("planning").innerHTML = html;
+    if(volgendeIndex === -1){
+
+        html =
+        `
+        <div class="rustscherm">
+            🌙<br><br>
+            Vandaag is klaar.
+        </div>
+        `;
+    }
+
+    document.getElementById("planning").innerHTML =
+        html;
 
 }
 
 updateKlok();
-updateCountdown();
 updatePlanning();
 
-setInterval(updateKlok, 60000);
-setInterval(updateCountdown, 1000);
-setInterval(updatePlanning, 60000);
+setInterval(updateKlok,60000);
+setInterval(updatePlanning,60000);
 
 </script>
 
