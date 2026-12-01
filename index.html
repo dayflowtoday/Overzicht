@@ -5,7 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Sjoerd Vandaag</title>
+<title>Vandaag</title>
 
 <style>
 
@@ -184,12 +184,14 @@ async function laadPlanning() {
     }
     catch(error){
 
-        console.log(
-            "Planning laden mislukt",
-            error
-        );
+    document.getElementById("planning").innerHTML =
+    `
+    <div class="rustscherm">
+        ⚠️ Planning kon niet worden geladen
+    </div>
+    `;
 
-    }
+    console.log(error);
 
 }
 function updateKlok(){
