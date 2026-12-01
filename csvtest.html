@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="UTF-8">
+<title>CSV Test</title>
+<style>
+body{
+    font-family:Arial,sans-serif;
+    padding:20px;
+    font-size:20px;
+}
+</style>
+</head>
+<body>
+
+<h1>CSV test</h1>
+
+<div id="uitvoer">Laden...</div>
+
+<script>
+
+async function testCSV(){
+
+    try{
+
+        const response = await fetch(
+            "https://docs.google.com/spreadsheets/d/e/2PACX-1vQ-2ukQA7OoMXUQsgsLpfSoRtn-pCeByZgNkFScrvxwvBSvIVFLPxTJ1Aigm9etjnJkdVwZ-K4_kuiA/pub?output=csv"
+        );
+
+        const csv = await response.text();
+
+        document.getElementById("uitvoer").innerText =
+            csv;
+
+    }
+    catch(error){
+
+        document.getElementById("uitvoer").innerText =
+            "FOUT: " + error;
+
+    }
+
+}
+
+testCSV();
+
+</script>
+
+</body>
+</html>
